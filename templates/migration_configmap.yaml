@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-configmap
+  namespace: otus-microservices-k8s-deployment-service-ingress-users
+data:
+  V1_1__create_users_table.sql: |
+    CREATE TABLE IF NOT EXISTS dbo.users
+    (
+      id integer NOT NULL GENERATED ALWAYS AS IDENTITY ( INCREMENT 1 START 1 MINVALUE 1 MAXVALUE 2147483647 CACHE 1 ),
+      name character varying COLLATE pg_catalog."default" NOT NULL,
+      email character varying COLLATE pg_catalog."default" NOT NULL,
+      birthdate date NOT NULL,
+      CONSTRAINT users_pkey PRIMARY KEY (id),
+      CONSTRAINT users_unique_email UNIQUE (email),
+      CONSTRAINT users_unique_name_email UNIQUE (name, email)
+    );
